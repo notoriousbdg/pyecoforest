@@ -1,0 +1,115 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "data": {
+          "host": "Host",
+          "username": "Username",
+          "password": "Password"
+        },
+        "data_description": {
+          "host": "Address of the stove, e.g. http://192.168.1.65",
+          "username": "Usually the stove serial number",
+          "password": "Stove password"
+        }
+      },
+      "reauth_confirm": {
+        "data": {
+          "username": "Username",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Failed to connect",
+      "invalid_auth": "Invalid authentication",
+      "unknown": "Unexpected error"
+    },
+    "abort": {
+      "already_configured": "Device is already configured",
+      "reauth_successful": "Re-authentication was successful",
+      "unique_id_mismatch": "These credentials belong to a different stove"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "alarm_active": { "name": "Alarm active" },
+      "valve_heating": { "name": "3-way valve on heating" }
+    },
+    "number": {
+      "power_level": { "name": "Power level" }
+    },
+    "switch": {
+      "calendar": { "name": "Calendar" }
+    },
+    "sensor": {
+      "status": {
+        "name": "Status",
+        "state": {
+          "off": "Off",
+          "starting": "Starting",
+          "pre_heating": "Pre-heating",
+          "on": "On",
+          "shutting_down": "Shutting down",
+          "stand_by": "Stand by",
+          "alarm": "Alarm"
+        }
+      },
+      "alarm": {
+        "name": "Alarm",
+        "state": {
+          "none": "None",
+          "air_depression": "Air depression",
+          "pellets": "Pellets",
+          "cpu_overheating": "CPU overheating",
+          "unknown": "Unknown alarm"
+        }
+      },
+      "cpu_temperature": { "name": "CPU temperature" },
+      "gas_temperature": { "name": "Gas temperature" },
+      "ntc_temperature": { "name": "NTC probe temperature" },
+      "supply_water_temperature": { "name": "Supply water temperature" },
+      "depression": { "name": "Depression" },
+      "working_hours": { "name": "Working time" },
+      "ignitions": { "name": "Ignitions" },
+      "live_pulse": { "name": "Live pulse" },
+      "pulse_offset": { "name": "Pulse offset" },
+      "extractor": { "name": "Extractor" },
+      "convector_air_flow": { "name": "Convector air flow" },
+      "pump_speed": { "name": "Pump speed" },
+      "outdoor_temperature": { "name": "Outdoor temperature" },
+      "operation_mode": {
+        "name": "Operation mode",
+        "state": {
+          "power": "Power",
+          "temperature": "Temperature",
+          "emergency": "Emergency"
+        }
+      },
+      "fuel": {
+        "name": "Fuel",
+        "state": {
+          "olive_stone": "Olive stone",
+          "almond_shells": "Almond shells",
+          "pellets": "Pellets"
+        }
+      },
+      "control_mode": { "name": "Control mode" },
+      "air_level": { "name": "Air level" },
+      "water_pressure": { "name": "Water pressure" },
+      "return_temperature": { "name": "Return temperature" },
+      "flow_temperature": { "name": "Flow temperature" },
+      "pump_power": { "name": "Pump power" },
+      "heating_flow_setpoint": { "name": "Heating flow setpoint" },
+      "safety_temperature": { "name": "Safety temperature" },
+      "zone_setpoint": { "name": "Zone setpoint" },
+      "hysteresis": { "name": "Hysteresis" },
+      "dhw_temperature": { "name": "Hot water temperature" },
+      "dhw_temperature_2": { "name": "Hot water temperature 2" },
+      "dhw_setpoint": { "name": "Hot water setpoint" },
+      "buffer_temperature": { "name": "Buffer temperature" },
+      "buffer_temperature_2": { "name": "Buffer temperature 2" },
+      "buffer_setpoint": { "name": "Buffer setpoint" }
+    }
+  }
+}
