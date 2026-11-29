@@ -62,9 +62,10 @@
           "air_depression": "Air depression",
           "pellets": "Pellets",
           "cpu_overheating": "CPU overheating",
-          "unknown": "Unknown alarm"
+          "other": "Other alarm"
         }
       },
+      "alarm_code": { "name": "Alarm code" },
       "alarm_description": { "name": "Alarm description" },
       "cpu_temperature": { "name": "CPU temperature" },
       "gas_temperature": { "name": "Gas temperature" },

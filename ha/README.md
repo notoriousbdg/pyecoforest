@@ -7,8 +7,10 @@ so the config entry and entity IDs are shared). It has its own small stove clien
 
 ## Alarms
 
-- `sensor.ecoforest_alarm`: the original enum (none / air_depression / pellets /
-  cpu_overheating / unknown), with the raw code in the `code` attribute.
+- `sensor.ecoforest_alarm`: an enum (none / air_depression / pellets /
+  cpu_overheating / other), with the raw code in the `code` attribute. The
+  catch-all is `other`, not `unknown`: HA reserves `unknown` to mean "no value".
+- Alarm code sensor: the raw code itself, e.g. `A008`, or `none`.
 - `sensor.ecoforest_alarm_description`: plain English, e.g. "Maximum water
   pressure", with `code` and `solutions` attributes. The texts are in
   `alarms.py`, transcribed from the manual's alarm table

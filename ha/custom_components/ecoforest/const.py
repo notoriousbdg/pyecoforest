@@ -79,7 +79,8 @@ STATES: Final = [
 ]
 
 ALARM_NONE: Final = "none"
-ALARM_UNKNOWN: Final = "unknown"
+# Not "unknown": HA reserves that state to mean "no value"
+ALARM_UNKNOWN: Final = "other"
 ALARM_CODES: Final = {
     "A001": "air_depression",
     "A002": "air_depression",

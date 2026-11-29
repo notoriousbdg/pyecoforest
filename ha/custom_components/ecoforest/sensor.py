@@ -56,6 +56,14 @@ def alarm_state(data: EcoforestData) -> str | None:
     return ALARM_CODES.get(code, ALARM_UNKNOWN)
 
 
+def alarm_code(data: EcoforestData) -> str | None:
+    """Return the raw alarm code, e.g. A008, or none."""
+    code = data.alarms.get("get_alarmas")
+    if code is None:
+        return None
+    return code.strip().upper() if alarms.is_alarm(code) else ALARM_NONE
+
+
 def alarm_description(data: EcoforestData) -> str | None:
     """Describe the active alarm in plain English."""
     code = data.alarms.get("get_alarmas")
@@ -129,6 +137,11 @@ SENSOR_TYPES: tuple[EcoforestSensorEntityDescription, ...] = (
         device_class=SensorDeviceClass.ENUM,
         options=ALARMS,
         value_fn=alarm_state,
+    ),
+    EcoforestSensorEntityDescription(
+        key="alarm_code",
+        translation_key="alarm_code",
+        value_fn=alarm_code,
     ),
     EcoforestSensorEntityDescription(
         key="alarm_description",
