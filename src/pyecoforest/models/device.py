@@ -108,6 +108,10 @@ class Device:
     alarm: Alarm | None = None
     alarm_code: str | None = None
 
+    # new metrics
+    temperature_set_point: float | None = None
+    water_pressure: float | None = None
+
     # sensors
     environment_temperature: float | None = None
     cpu_temperature: float | None = None
@@ -143,6 +147,8 @@ class Device:
             temperature=float(status["consigna_temperatura"]),
             alarm=Alarm.build(alarms["get_alarmas"]),
             alarm_code=alarms["get_alarmas"] if alarms["get_alarmas"] != "N" else None,
+            temperature_set_point=float(status["consigna_temperatura"]) if "consigna_temperatura" in status else None,
+            water_pressure=float(stats["Pa"]) if "Pa" in stats else None,
             environment_temperature=float(status["temperatura"]),
             cpu_temperature=float(stats["Tp"]),
             gas_temperature=float(stats["Th"]),

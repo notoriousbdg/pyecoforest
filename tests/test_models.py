@@ -83,6 +83,8 @@ def test_device_build():
         temperature=22,
         alarm=Alarm.PELLETS,
         alarm_code="A099",
+        temperature_set_point=22.0,
+        water_pressure=None,
         environment_temperature=24.5,
         cpu_temperature=33.5,
         gas_temperature=36.5,
