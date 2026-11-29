@@ -22,6 +22,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 from homeassistant.helpers.typing import StateType
 
+from . import alarms
 from .api import to_float, to_int
 from .const import (
     ALARM_CODES,
@@ -53,6 +54,12 @@ def alarm_state(data: EcoforestData) -> str | None:
     if code == "N":
         return ALARM_NONE
     return ALARM_CODES.get(code, ALARM_UNKNOWN)
+
+
+def alarm_description(data: EcoforestData) -> str | None:
+    """Describe the active alarm in plain English."""
+    code = data.alarms.get("get_alarmas")
+    return None if code is None else alarms.describe(code)
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -122,6 +129,11 @@ SENSOR_TYPES: tuple[EcoforestSensorEntityDescription, ...] = (
         device_class=SensorDeviceClass.ENUM,
         options=ALARMS,
         value_fn=alarm_state,
+    ),
+    EcoforestSensorEntityDescription(
+        key="alarm_description",
+        translation_key="alarm_description",
+        value_fn=alarm_description,
     ),
     EcoforestSensorEntityDescription(
         **_temperature("cpu_temperature", translation_key="cpu_temperature"),
@@ -389,9 +401,18 @@ class EcoforestSensor(EcoforestEntity, SensorEntity):
         return self.entity_description.value_fn(self.data)
 
     @property
-    def extra_state_attributes(self) -> dict[str, str] | None:
-        """Expose the raw alarm code."""
-        if self.entity_description.key == "alarm":
+    def extra_state_attributes(self) -> dict[str, object] | None:
+        """Expose raw codes and the manual's suggested fixes."""
+        key = self.entity_description.key
+        if key in ("alarm", "alarm_description"):
             code = self.data.alarms.get("get_alarmas")
-            return {"code": None if code in (None, "N") else code}
+            attrs: dict[str, object] = {
+                "code": code.strip() if alarms.is_alarm(code) else None
+            }
+            if key == "alarm_description":
+                attrs["solutions"] = alarms.solutions(code)
+            return attrs
+        if key == "status":
+            # Keep the stove's raw estado so unmapped values can be identified
+            return {"raw_state": self.data.status.get("estado")}
         return None

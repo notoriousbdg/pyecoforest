@@ -65,6 +65,7 @@
           "unknown": "Unknown alarm"
         }
       },
+      "alarm_description": { "name": "Alarm description" },
       "cpu_temperature": { "name": "CPU temperature" },
       "gas_temperature": { "name": "Gas temperature" },
       "ntc_temperature": { "name": "NTC probe temperature" },
